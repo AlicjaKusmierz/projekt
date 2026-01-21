@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>MNIST – porównanie modeli</title>
+</head>
+<body>
+    <h1>Porównanie dwóch sieci neuronowych</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Uruchom inferencję</button>
+    </form>
+
+    {% if result %}
+        <h2>Wyniki:</h2>
+        <img src="{{ result.image }}" width="150"><br><br>
+
+        <p><b>Sieć prosta:</b><br>
+        Cyfra: {{ result.dense_class }} <br>
+        Prawdopodobieństwo: {{ result.dense_prob }}</p>
+
+        <p><b>Sieć konwolucyjna:</b><br>
+        Cyfra: {{ result.cnn_class }} <br>
+        Prawdopodobieństwo: {{ result.cnn_prob }}</p>
+    {% endif %}
+</body>
+</html>
